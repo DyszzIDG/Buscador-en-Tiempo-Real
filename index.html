@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador en Tiempo Real</title>
+    <style>
+        input { padding: 10px; width: 300px; margin-bottom: 10px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 5px; border-bottom: 1px solid #ccc; }
+        .no-results { color: gray; }
+    </style>
+</head>
+<body>
+    <h1>Buscador de Países</h1>
+    <input type="text" id="searchInput" placeholder="Escribe para filtrar...">
+    <ul id="countryList"></ul>
+
+    <script>
+        const countries = [
+            'Argentina', 'Brasil', 'Chile', 'Colombia', 'México', 'Perú', 'Venezuela',
+            'España', 'Francia', 'Alemania', 'Italia', 'Reino Unido', 'Estados Unidos',
+            'Canadá', 'Japón', 'China', 'India', 'Australia', 'Sudáfrica'
+        ];
+
+        function renderCountries(filteredCountries) {
+            const list = document.getElementById('countryList');
+            list.innerHTML = '';
+            if (filteredCountries.length === 0) {
+                const li = document.createElement('li');
+                li.className = 'no-results';
+                li.textContent = 'No hay resultados.';
+                list.appendChild(li);
+                return;
+            }
+            filteredCountries.forEach(country => {
+                const li = document.createElement('li');
+                li.textContent = country;
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = countries.filter(country => 
+                country.toLowerCase().includes(query)
+            );
+            renderCountries(filtered);
+        });
+
+        // Render inicial
+        renderCountries(countries);
+    </script>
+</body>
+</html>
